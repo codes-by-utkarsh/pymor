@@ -101,8 +101,9 @@ class Operator(ParametricObject):
 
         Returns
         -------
-        A |NumPy array| with shape `(len(V), len(U))` containing the 2-form
-        evaluations.
+        result
+            A |NumPy array| with shape `(len(V), len(U))` containing the 2-form
+            evaluations.
         """
         assert self.parameters.assert_compatible(mu)
         assert isinstance(V, VectorArray)
@@ -134,8 +135,9 @@ class Operator(ParametricObject):
 
         Returns
         -------
-        A |NumPy array| with shape `(len(V),) == (len(U),)` containing
-        the 2-form evaluations.
+        result
+            A |NumPy array| with shape `(len(V),) == (len(U),)` containing
+            the 2-form evaluations.
         """
         assert self.parameters.assert_compatible(mu)
         assert isinstance(V, VectorArray)
