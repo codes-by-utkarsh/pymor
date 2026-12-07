@@ -485,7 +485,7 @@ class VectorArray(BasicObject):
             return self.impl.pairwise_inner(other.impl, self.ind, other.ind)
 
     def lincomb(self, coefficients):
-        r"""Returns linear combinations of the vectors contained in the array.
+        """Returns linear combinations of the vectors contained in the array.
 
         Parameters
         ----------
@@ -496,19 +496,14 @@ class VectorArray(BasicObject):
 
         Returns
         -------
-        result
-            A |VectorArray| such that
+        A |VectorArray| `result` such that:
 
-            .. math::
+            result[i] = ∑ self[j] * coefficients[j,i]
 
-                \mathtt{result[i]} = \sum_j \mathtt{self[j]} \cdot \mathtt{coefficients[j,i]}
+        in case `coefficients` is of dimension 2, otherwise
+        `len(result) == 1` and
 
-            in case `coefficients` is of dimension 2, otherwise
-            `len(result) == 1` and
-
-            .. math::
-
-                \mathtt{result[0]} = \sum_j \mathtt{self[j]} \cdot \mathtt{coefficients[j]}.
+            result[0] = ∑ self[j] * coefficients[j].
         """
         assert 1 <= coefficients.ndim <= 2
         if coefficients.ndim == 1:
