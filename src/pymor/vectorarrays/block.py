@@ -198,7 +198,7 @@ class BlockVectorSpace(VectorSpace):
 
     A :class:`BlockVectorSpace` is defined by the |VectorSpaces| of the
     individual subblocks which constitute a given array. In particular
-    for a given :class`BlockVectorArray` `U`, we have the identity ::
+    for a given :class:`BlockVectorArray` `U`, we have the identity ::
 
         (U.blocks[0].space, U.blocks[1].space, ..., U.blocks[-1].space) == U.space.
 

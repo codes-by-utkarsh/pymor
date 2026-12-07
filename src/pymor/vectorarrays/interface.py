@@ -146,17 +146,17 @@ class VectorArray(BasicObject):
         return self.space.full(value, count, reserve=reserve)
 
     def random(self, count=1, distribution='uniform', reserve=0, **kwargs):
-        """Create a |VectorArray| of vectors with random entries.
+        r"""Create a |VectorArray| of vectors with random entries.
 
         This is a shorthand for
         `self.space.random(count, distribution, **kwargs)`.
 
-        Supported random distributions::
+        Supported random distributions:
 
-            'uniform': Uniform distribution in half-open interval
-                       [`low`, `high`).
-            'normal':  Normal (Gaussian) distribution with mean
-                       `loc` and standard deviation `scale`.
+        - `'uniform'`: Uniform distribution in the half-open interval
+          :math:`[\mathtt{low}, \mathtt{high})`.
+        - `'normal'`: Normal (Gaussian) distribution with mean `loc` and
+          standard deviation `scale`.
 
         Note that not all random distributions are necessarily implemented
         by all |VectorSpace| implementations.
@@ -888,14 +888,14 @@ class VectorSpace(ImmutableObject):
         return self.from_numpy(np.full((self.dim, count), value))
 
     def random(self, count=1, distribution='uniform', reserve=0, **kwargs):
-        """Create a |VectorArray| of vectors with random entries.
+        r"""Create a |VectorArray| of vectors with random entries.
 
-        Supported random distributions::
+        Supported random distributions:
 
-            'uniform': Uniform distribution in half-open interval
-                       [`low`, `high`).
-            'normal':  Normal (Gaussian) distribution with mean
-                       `loc` and standard deviation `scale`.
+        - `'uniform'`: Uniform distribution in the half-open interval
+          :math:`[\mathtt{low}, \mathtt{high})`.
+        - `'normal'`: Normal (Gaussian) distribution with mean `loc` and
+          standard deviation `scale`.
 
         Note that not all random distributions are necessarily implemented
         by all |VectorSpace| implementations.
